@@ -137,4 +137,4 @@ This project is licensed under the [Apache-2.0 License](./LICENSE).
 
 ---
 
-Built by [N2NS Lab](https://n2ns.com), the open-source lab of [datafrog.io](https://datafrog.io) for practical AI developer tools.
+Built by [N2NS Lab](https://n2ns.com).

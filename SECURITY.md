@@ -8,7 +8,7 @@ Security fixes target the latest published version of n2n-memory.
 
 Please do not open a public issue for suspected vulnerabilities.
 
-Report security concerns through GitHub private vulnerability reporting for this repository, or contact Datafrog through the security channel listed on the organization profile.
+Report security concerns privately by email using the address on the [N2NS Lab contact page](https://n2ns.com/about).
 
 When reporting, include:
 

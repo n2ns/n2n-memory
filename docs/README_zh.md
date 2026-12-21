@@ -7,7 +7,6 @@ N2NS Lab 出品的项目本地知识图谱记忆 MCP Server，面向 AI 编程�
 [![license](https://img.shields.io/github/license/n2ns/n2n-memory)](https://github.com/n2ns/n2n-memory/blob/main/LICENSE)
 [![MCP Protocol](https://img.shields.io/badge/MCP-Protocol-blue)](https://modelcontextprotocol.io)
 [![node version](https://img.shields.io/node/v/n2n-memory)](https://nodejs.org)
-[![DataFrog.io](https://datafrog.io/badges/datafrog.svg)](https://datafrog.io)
 
 [English](../README.md)
 
@@ -192,4 +191,4 @@ n2n-memory 为 AI 编程工具提供一个可通过 MCP 读写的项目本地知
 
 ---
 
-Built by N2NS Lab, Datafrog's open-source lab for practical AI developer tools.
+由 [N2NS Lab](https://n2ns.com) 出品。
