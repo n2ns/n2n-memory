@@ -1,48 +1,32 @@
 <p align="center">
-  <img src="./assets/n2n-memory-logo.png" width="128" alt="n2n-memory logo">
+  <img src="./assets/n2n-memory-logo.png" width="92" alt="n2n-memory logo">
 </p>
 
 # n2n-memory
 
-Project-local knowledge-graph memory MCP server from N2NS Lab for AI coding agents.
+Give your coding assistant a record of decisions it can look up in a new session. n2n-memory is a local MCP server that keeps a separate knowledge graph in each project.
 
-[![npm version](https://img.shields.io/npm/v/n2n-memory)](https://www.npmjs.com/package/n2n-memory)
-[![npm total downloads](https://img.shields.io/npm/dt/n2n-memory)](https://www.npmjs.com/package/n2n-memory)
-[![license](https://img.shields.io/github/license/n2ns/n2n-memory)](https://github.com/n2ns/n2n-memory/blob/main/LICENSE)
-[![MCP Protocol](https://img.shields.io/badge/MCP-Protocol-blue)](https://modelcontextprotocol.io)
-[![node version](https://img.shields.io/node/v/n2n-memory)](https://nodejs.org)
+[![npm](https://img.shields.io/npm/v/n2n-memory?style=flat&label=npm&color=007ec6)](https://www.npmjs.com/package/n2n-memory)
+[![Monthly downloads](https://img.shields.io/npm/dm/n2n-memory?style=flat&label=Monthly%20downloads&color=2ea44f)](https://www.npmjs.com/package/n2n-memory)
+[![CI](https://img.shields.io/github/actions/workflow/status/n2ns/n2n-memory/ci.yml?branch=main&style=flat&label=CI)](https://github.com/n2ns/n2n-memory/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/n2ns/n2n-memory?style=flat&label=License&color=64748b)](https://github.com/n2ns/n2n-memory/blob/main/LICENSE)
+[![Stars](https://img.shields.io/github/stars/n2ns/n2n-memory?style=flat&label=Stars&color=e3b341&logo=github)](#-star-history)
 
-[中文版](./docs/README_zh.md)
+[Quick start](#-quick-start) · [Tools reference](./docs/TOOLS_REFERENCE.md) · [简体中文](./docs/README_zh.md)
 
----
+For example, record how a report defines a day. The next time you change the report, ask your assistant to look up that decision. The assistant reads and writes project knowledge in `.mcp/memory.json` and active task context in `.mcp/context.json` through MCP tools.
 
-> **Context as code. Memory as asset.**
-
-n2n-memory is an open-source, local-first Model Context Protocol (MCP) memory server for AI coding assistants. It prevents cross-project memory pollution by storing durable project knowledge in `.mcp/memory.json` and active task context in `.mcp/context.json` inside each repository.
-
-## 📚 Contents
-
-- [What is n2n-memory?](#-what-is-n2n-memory)
-- [Quick start](#-quick-start)
-- [Configuration](#️-configuration)
-- [Security and governance notes](#-security-and-governance-notes)
-- [Related docs](#-related-docs)
-
-## 💡 What is n2n-memory?
-
-n2n-memory gives AI coding tools a project-local knowledge graph they can read and update through MCP. Memory and context are stored inside each repository under `.mcp/`, keeping them isolated, Git-friendly, and reviewable.
-
-- Restore project context at the start of an AI coding session.
-- Preserve architecture decisions, implementation notes, and known pitfalls.
-- Share durable project memory with teammates through Git.
-- Keep memory isolated per repository when working across many projects.
+![One session saves the ReportDay decision and a second session retrieves it. Another project has a separate memory file.](docs/images/project-memory.svg)
 
 ## 🚀 Quick start
 
+Requires Node.js 20 or later, npm 10 or later, and an MCP client that can start a local stdio server.
+
 ### 1. Configure your MCP client
 
-#### Claude Desktop
-File Path: `%APPDATA%\Claude\claude_desktop_config.json`
+#### Claude Desktop (Windows)
+
+Configuration file: `%APPDATA%\Claude\claude_desktop_config.json`
 
 ```json
 {
@@ -56,16 +40,26 @@ File Path: `%APPDATA%\Claude\claude_desktop_config.json`
 ```
 
 #### Cursor / VS Code
-Add in the MCP settings panel:
-- **Name**: `n2n-memory`
-- **Type**: `command`
-- **Command**: `npx -y n2n-memory`
+
+Add a local stdio server named `n2n-memory`. Set the command to `npx` and the arguments to `["-y", "n2n-memory"]`. In VS Code, set `type` to `stdio`.
 
 #### Other MCP clients
 - The server uses stdio MCP and can be wired to any MCP client that supports local command execution.
 - If your client supports it, set `N2N_LOG_LEVEL=debug` only when troubleshooting local path resolution.
 
 ### 2. Usage guide
+
+#### Save and retrieve a decision
+
+Open a test Git repository and ask your assistant:
+
+> Use `n2n_add_entities` to create a decision named `ReportDay` with the observation “Reports use UTC day boundaries.” Ask me to confirm the project root before initializing memory.
+
+Start a new session in the same project. Ask the assistant to read `ReportDay` with `n2n_open_nodes`. The result should include the UTC rule you saved.
+
+⭐ If your next session picks up a decision you saved here, [star n2n-memory on GitHub](https://github.com/n2ns/n2n-memory).
+
+#### Project paths and team sharing
 
 This service is path-driven. AI assistants should pay attention to:
 
@@ -108,7 +102,7 @@ n2n-memory runs as a stdio MCP server with no CLI subcommands — start it with 
 
 | Variable | Description | Default |
 | --- | --- | --- |
-| `N2N_LOG_LEVEL` | Set to `debug` to enable verbose logs when diagnosing local path resolution. Any other value (or unset) uses normal logging with full local paths hidden. | unset |
+| `N2N_LOG_LEVEL` | Set to `debug` (case-insensitive) for full project paths. By default, the logger shows only the project directory name. | unset |
 
 ## 🔐 Security and governance notes
 
@@ -130,6 +124,19 @@ n2n-memory runs as a stdio MCP server with no CLI subcommands — start it with 
 - **[Changelog](./CHANGELOG.md)**: Version history and incident recovery.
 - **[Contributing](./CONTRIBUTING.md)**: How to report issues and contribute.
 - **[Security](./SECURITY.md)**: How to report vulnerabilities.
+
+## More from N2NS Lab
+
+- [N2N Nexus](https://github.com/n2ns/n2n-nexus) — Connect AI coding sessions so they can exchange messages and delegate work across machines.
+
+## ⭐ Star History
+
+<a href="https://www.star-history.com/#n2ns/n2n-memory&amp;Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=n2ns/n2n-memory&amp;type=Date&amp;theme=dark">
+    <img src="https://api.star-history.com/svg?repos=n2ns/n2n-memory&amp;type=Date" alt="n2n-memory Star History" width="100%">
+  </picture>
+</a>
 
 ## 📄 License
 
